@@ -4,6 +4,7 @@ Página única interativa desenvolvida para a **Avaliação Prática** da unidad
 
 - **Turma:** DS25/01 M03
 - **Docente:** Ewerton de Oliveira Cercal
+- **Estudante:** Guilherme Gon Wiemes
 - **Tema:** *Persona 3 Reload* — Experiência cinematográfica controlada por rolagem e formulário de recrutamento para o esquadrão **S.E.E.S.** (*Specialized Extracurricular Execution Squad*).
 
 ---
