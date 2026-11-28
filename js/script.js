@@ -787,23 +787,16 @@
     return parsed;
   }
 
-  // Compute S.E.E.S. combat metrics from the validated numeric fields
-  function calculateCombatProfile(aptitude, floor) {
-    const combatPower = Math.round(aptitude * 12 + floor * 3.5);
+  // Compute S.E.E.S. combat metrics from the validated aptitude level
+  function calculateCombatProfile(aptitude) {
+    const combatPower = Math.round(aptitude * 18);
     let rank = 'D';
     if (combatPower >= 1600) rank = 'S';
     else if (combatPower >= 1100) rank = 'A';
     else if (combatPower >= 650) rank = 'B';
     else if (combatPower >= 300) rank = 'C';
 
-    let block = 'Thebel (1F–22F)';
-    if (floor >= 227) block = 'Adamah (227F–264F)';
-    else if (floor >= 173) block = 'Harabah (173F–226F)';
-    else if (floor >= 119) block = 'Tziah (119F–172F)';
-    else if (floor >= 70) block = 'Yabbashah (70F–118F)';
-    else if (floor >= 23) block = 'Arqa (23F–69F)';
-
-    return { combatPower, rank, block };
+    return { combatPower, rank };
   }
 
   // ------------------------------------------------------------------
@@ -853,7 +846,6 @@
 
       // 2. Sanitize and validate numeric fields explicitly before using them
       const aptitude = parseStrictInt(form.elements.aptitude, 1, 99, 'Nível de aptidão');
-      const floor = parseStrictInt(form.elements.floor, 1, 264, 'Andar alcançado em Tartarus');
 
       // 3. Validate drawn signature
       const sigOk = validateSignature();
@@ -870,8 +862,8 @@
         throw new ContractValidationError('Por favor, desenhe sua assinatura no campo indicado.', pad);
       }
 
-      // 4. Calculate combat metrics from the validated numeric inputs
-      const metrics = calculateCombatProfile(aptitude, floor);
+      // 4. Calculate combat metrics from the validated numeric input
+      const metrics = calculateCombatProfile(aptitude);
 
       const nextNum = parseInt(localStorage.getItem('sees-next-id') || '10', 10);
       const memberId = `S.E.E.S - ${nextNum}`;
@@ -890,10 +882,8 @@
         weapon: data.get('weapon'),
         role: data.get('role'),
         aptitude,
-        floor,
         combatPower: metrics.combatPower,
         rank: metrics.rank,
-        block: metrics.block,
         motivation: data.get('motivation').trim(),
         signature: data.get('signature'),
         submittedAt: new Date().toISOString(),
@@ -961,7 +951,6 @@
       ['Arma', app.weapon],
       ['Função', app.role],
       ['Poder de Combate', `${app.combatPower} pts (Rank ${app.rank})`],
-      ['Bloco Recomendado', app.block],
     ];
     confirmData.innerHTML = '';
     rows.forEach(([k, v]) => {
